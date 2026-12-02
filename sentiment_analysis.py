@@ -276,6 +276,7 @@ def score_model(name, actual, predicted, elapsed_seconds, labels):
             zero_division=0,
         ),
         "seconds_per_1000": elapsed_seconds / len(actual) * 1000,
+        "cost_usd_per_1000": 0.0,
     }
 
 
@@ -310,6 +311,9 @@ def make_charts(results):
     figure.tight_layout()
     figure.savefig(RESULTS_DIR / "macro_f1_comparison.png", dpi=180)
     plt.close(figure)
+
+    if "hard_cases_accuracy" not in results.columns:
+        return
 
     hard_results = results.dropna(subset=["hard_cases_accuracy"])
     if not hard_results.empty:
@@ -418,6 +422,9 @@ def main():
         metric_rows.append(claude_row)
         prediction_data["Claude zero-shot"] = claude_predictions
         print("\nClaude token usage:", usage)
+
+    for row in metric_rows:
+        row.setdefault("hard_cases_accuracy", float("nan"))
 
     results = pd.DataFrame(metric_rows)
     if "cost_usd_per_1000" not in results.columns:
