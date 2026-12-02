@@ -1,71 +1,53 @@
-# Milestone 4 Sentiment Analysis
+# Milestone 4: Sentiment Analysis
 
-This project compares VADER, TF-IDF with Multinomial Naive Bayes, and optional Claude zero-shot sentiment classification.
+This project compares two sentiment classifiers on a fixed test set: VADER and TF-IDF with Multinomial Naive Bayes. It also evaluates both models on a separate set of 30 hard cases.
 
-## Project files
+## Results
 
-- prepare_dataset.py downloads and prepares the sentiment dataset.
-- sentiment_analysis.py evaluates the models.
-- data/reviews.csv is created by prepare_dataset.py.
-- data/hard_cases_template.csv is the template for 30 manually labeled hard cases.
-- results contains metrics, predictions, and charts created by the analysis.
+| Model | Test accuracy | Test Macro-F1 | Hard-case accuracy | Seconds per 1,000 predictions | API cost per 1,000 |
+|---|---:|---:|---:|---:|---:|
+| VADER | 77.33% | 0.7652 | 56.67% | 0.0569 | $0.00 |
+| TF-IDF + Multinomial Naive Bayes | 83.33% | 0.8332 | 63.33% | 0.2153 | $0.00 |
+| Claude zero-shot | Not run | Not available | Not available | Not available | Not available |
 
-## Setup on Windows
-
-Extract this ZIP into one new folder, for example:
-
-C:\Users\cerik\OneDrive\Desktop\Milestone4_Sentiment_Project
-
-Open that folder in VS Code. The files should be directly inside it. Do not open or run a second nested copy of the project folder.
-
-In PowerShell, go to the extracted folder and install the packages:
-
-py -3.13 -m pip install -r requirements.txt
-
-If the py command is unavailable, use the Python interpreter path:
-
-& 'C:\Users\cerik\AppData\Local\Programs\Python\Python313\python.exe' -m pip install -r requirements.txt
-
-Download and prepare the dataset:
-
-py -3.13 prepare_dataset.py
-
-If the py command is unavailable:
-
-& 'C:\Users\cerik\AppData\Local\Programs\Python\Python313\python.exe' prepare_dataset.py
-
-Run the analysis:
-
-py -3.13 sentiment_analysis.py
-
-If the py command is unavailable:
-
-& 'C:\Users\cerik\AppData\Local\Programs\Python\Python313\python.exe' sentiment_analysis.py
+The timing values are from one run on one computer and may differ on other systems. Claude zero-shot was not run because API credits were unavailable. The results above therefore compare VADER and TF-IDF + Naive Bayes only.
 
 ## Dataset
 
-The preparation script downloads the UCI Sentiment Labelled Sentences dataset. It contains 3,000 positive and negative sentences from IMDb, Amazon, and Yelp. The script writes a combined CSV with text, label, and source columns.
+The main dataset is the UCI Sentiment Labelled Sentences dataset. It contains 3,000 English sentences from IMDb, Amazon, and Yelp, labeled positive or negative. The script prepares the CSV file from the source archive.
 
-The analysis uses a fixed random seed and a stratified 300-example evaluation set. The evaluation examples are held out from model training.
+Dataset citation: Kotzias, D. (2015). *Sentiment Labelled Sentences*. UCI Machine Learning Repository. https://doi.org/10.24432/C57604
 
-## Hard cases
+The dataset is provided under the Creative Commons Attribution 4.0 International license. Please retain the citation when sharing or reusing it.
 
-Add 30 original, challenging examples to data/hard_cases_template.csv, with one example per row and a positive or negative label. Save the completed file as data/hard_cases.csv. The main analysis runs without it, but hard-case accuracy will be omitted.
+## Requirements
 
-Do not use examples from reviews.csv as hard cases.
+- Python 3.13
+- Packages listed in `requirements.txt`
+- Internet access for the first dataset download
 
-## Optional Claude comparison
+## Run the project on Windows
 
-Install the additional package:
+Open this folder in VS Code. Open **Terminal → New Terminal**, then run:
 
-py -3.13 -m pip install -r requirements-llm.txt
+```powershell
+py -3.13 -m pip install -r requirements.txt
+py -3.13 prepare_dataset.py
+py -3.13 sentiment_analysis.py
+```
 
-Set ANTHROPIC_API_KEY in the environment, then run:
+If the `py` command is unavailable, use the Python interpreter selected in VS Code to run each file.
 
-py -3.13 sentiment_analysis.py --run-llm
+The first command installs the required packages. The second downloads and prepares `data/reviews.csv`. The third runs the evaluation and saves the outputs in `results/`.
 
-The Claude comparison calls the API and may incur usage charges. The key must not be saved in the project files.
+## Hard-case evaluation
 
-## Dataset citation
+The 30 hard cases are stored in `data/hard_cases.csv`. The file uses `text` and `label` columns, with labels `positive` or `negative`. These examples are separate from the main evaluation set. Since the hard-case set is small, its accuracy is a focused check and should not be treated as a general estimate of model performance.
 
-Kotzias, D. (2015). Sentiment Labelled Sentences. UCI Machine Learning Repository. https://doi.org/10.24432/C57604
+## Output files
+
+The `results/` folder contains the metrics table, predictions, confusion matrices, and comparison charts. The fixed test split uses a random seed of 42 and contains 300 stratified examples.
+
+## Disclaimer
+
+This is an educational comparison, not a production sentiment system. The dataset has only positive and negative labels and does not represent every kind of review or real-world customer opinion. Results depend on the selected dataset, test split, and small hard-case set. They should not be generalized beyond this project.

@@ -1,0 +1,31 @@
+text,actual,VADER,TF-IDF + Naive Bayes
+"The food arrived late, but the server kept us updated and the meal was worth the wait.",positive,positive,negative
+"I expected the update to break something; instead, it fixed the one issue that bothered me.",positive,negative,negative
+"The camera is not flawless, yet its photos look better than the ones from my old phone.",positive,positive,positive
+There were no complaints about the sound after I moved the receiver closer.,positive,positive,positive
+"The room was smaller than advertised, but it was spotless and the staff made us feel welcome.",positive,positive,positive
+"I would not call this inexpensive, though the build quality makes the price feel fair.",positive,positive,positive
+"The first few episodes were slow, but the finale made the series worthwhile.",positive,positive,negative
+I thought the delivery delay would ruin the gift; the seller upgraded shipping and it arrived in time.,positive,negative,positive
+"The app has fewer features than I expected, but the ones I use work reliably.",positive,positive,negative
+"Even after a long wait, our server stayed patient and made sure every order was right.",positive,positive,positive
+I was ready to return the headphones until I tried them on a call; the sound is remarkably clear.,positive,positive,positive
+"The packaging was plain, but the product itself is sturdy and easy to use.",positive,positive,positive
+"Not only did support replace the damaged item, they followed up to make sure the new one worked.",positive,negative,negative
+"The menu is limited, yet every dish we tried was fresh and well prepared.",positive,positive,positive
+"I did not expect much from a budget model, but it handles my daily tasks without trouble.",positive,positive,negative
+"The restaurant looked inviting, but the food was cold and the order was missing two items.",negative,negative,negative
+"The battery lasts all day, provided I leave the screen off and never use the phone.",negative,negative,negative
+"I wanted to enjoy the movie, but I kept checking the time until it finally ended.",negative,positive,positive
+"The staff were friendly, although nobody actually solved the billing problem.",negative,positive,positive
+"It works when it feels like it, which is not when I need it most.",negative,positive,positive
+"The room was clean, but the traffic noise made it impossible to sleep.",negative,positive,negative
+"I would not call the service terrible; it was merely slow, confusing, and unhelpful.",negative,negative,negative
+The photos look sharp in bright sunlight and muddy everywhere else.,negative,positive,negative
+At least the box looked impressive; the device stopped charging the next morning.,negative,positive,positive
+The refund arrived after three weeks and several unanswered messages.,negative,positive,negative
+"It was not the worst meal I have had, which is the kindest thing I can say about it.",negative,positive,negative
+"The app is easy to navigate, but most of the features shown in the demo are missing.",negative,negative,positive
+"The sequel was apparently an improvement, so I can only imagine how bad the first film was.",negative,negative,negative
+"Delivery was quick, but the item feels flimsy and started coming apart after one use.",negative,positive,negative
+"The support agent was polite, yet the company refused to honor its written warranty.",negative,positive,negative
